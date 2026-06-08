@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <script src="config.js"></script>
+  <script src="utils.js"></script>
+  <script src="snake.js"></script>
+  <script src="gameState.js"></script>
+  <script src="particles.js"></script>
+  <script src="renderer.js"></script>
+  <script src="controller.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #080c14;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #app { position: relative; }
+    #app canvas { display: block; }
+
+
+    #app::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.07) 2px,
+        rgba(0, 0, 0, 0.07) 4px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    'use strict';
+
+    const pixiApp = new PIXI.Application({
+      width:           CONFIG.layout.totalW,
+      height:          CONFIG.layout.totalH,
+      backgroundColor: PALETTE.bg,
+      antialias:       true,
+      resolution:      window.devicePixelRatio || 1,
+      autoDensity:     true,
+    });
+
+    document.getElementById('app').appendChild(pixiApp.view);
+    new GameController(pixiApp);
+  </script>
+</body>
+</html>
